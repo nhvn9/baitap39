@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>T4: Chuyển đổi Dark Mode</title>
+<style>
+body{font-family:Segoe UI,Arial,sans-serif;max-width:600px;margin:30px auto;padding:0 14px;transition:0.3s}
+body.dark{background:#1a1b1e;color:#f8f9fa}
+button{background:#4263eb;color:#fff;border:0;padding:10px 18px;border-radius:6px;cursor:pointer;font:inherit}
+</style>
+</head>
+<body>
+<h1>Bài tập T4: Chuyển đổi Sáng / Tối</h1>
+<p>Bấm nút bên dưới để bật hoặc tắt chế độ nền tối (Dark Mode).</p>
+<button id="btn">Đổi giao diện Sáng / Tối</button>
+<script>
+document.getElementById('btn').onclick=()=>{
+  document.body.classList.toggle('dark');
+};
+</script>
+</body>
+</html>

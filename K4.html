@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>K4: Phân Trang Danh Sách</title>
+<style>
+body{font-family:Segoe UI,Arial,sans-serif;max-width:600px;margin:30px auto;padding:0 14px}
+ul{list-style:none;padding:0}
+li{padding:8px 12px;border-bottom:1px solid #ddd}
+#pages button{background:#fff;color:#4263eb;border:1px solid #4263eb;padding:6px 12px;margin:2px;border-radius:6px;cursor:pointer;font:inherit}
+#pages button.active{background:#4263eb;color:#fff}
+</style>
+</head>
+<body>
+<h1>Bài tập K4: Phân Trang Danh Sách</h1>
+<ul id="list"></ul>
+<div id="pages"></div>
+<script>
+// Tạo danh sách 50 mục
+const items = [];
+for (let i = 1; i <= 50; i++) {
+  items.push('Mục số ' + i);
+}
+
+const perPage = 10;
+const totalPages = Math.ceil(items.length / perPage);
+let current = 1;
+
+function showPage(page) {
+  current = page;
+  const start = (page - 1) * perPage;
+  const pageItems = items.slice(start, start + perPage);
+
+  // Hiển thị 10 mục của trang hiện tại
+  const ul = document.getElementById('list');
+  ul.innerHTML = '';
+  pageItems.forEach(function (text) {
+    const li = document.createElement('li');
+    li.textContent = text;
+    ul.appendChild(li);
+  });
+
+  // Cập nhật nút phân trang
+  renderButtons();
+}
+
+function renderButtons() {
+  const box = document.getElementById('pages');
+  box.innerHTML = '';
+  for (let p = 1; p <= totalPages; p++) {
+    const btn = document.createElement('button');
+    btn.textContent = p;
+    if (p === current) btn.className = 'active';
+    btn.onclick = function () { showPage(p); };
+    box.appendChild(btn);
+  }
+}
+
+showPage(1);
+</script>
+</body>
+</html>

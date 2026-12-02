@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>T5: Đồng hồ đếm ngược</title>
+<style>
+body{font-family:Segoe UI,Arial,sans-serif;max-width:600px;margin:30px auto;padding:0 14px}
+button{background:#4263eb;color:#fff;border:0;padding:9px 18px;border-radius:6px;cursor:pointer;font:inherit}
+.big{font-size:60px;font-weight:700;color:#e03131;margin:14px 0}
+</style>
+</head>
+<body>
+<h1>Bài tập T5: Đồng hồ đếm ngược</h1>
+<div class="big" id="show">10</div>
+<button id="start">Bắt đầu đếm ngược</button>
+<p id="msg"></p>
+<script>
+let timer = null;
+
+function demNguoc(giay) {
+  const show = document.getElementById('show');
+  const msg = document.getElementById('msg');
+  clearInterval(timer);          // tránh chạy chồng khi bấm nhiều lần
+  msg.textContent = '';
+  show.textContent = giay;
+  timer = setInterval(function () {
+    giay--;
+    show.textContent = giay;
+    if (giay <= 0) {
+      clearInterval(timer);      // dừng khi về 0
+      msg.textContent = 'Hết giờ!';
+    }
+  }, 1000);
+}
+
+document.getElementById('start').onclick = function () {
+  demNguoc(10);
+};
+</script>
+</body>
+</html>

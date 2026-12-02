@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>T8: Tạo bảng cửu chương</title>
+<style>
+body{font-family:Segoe UI,Arial,sans-serif;max-width:600px;margin:30px auto;padding:0 14px}
+#bang{font-size:20px;line-height:1.8}
+</style>
+</head>
+<body>
+<h1>Bài tập T8: Tạo bảng cửu chương</h1>
+<div id="bang"></div>
+<script>
+const so = 7;
+let noiDung = '<h3>Bảng cửu chương ' + so + '</h3>';
+
+for (let i = 1; i <= 10; i++) {
+  noiDung += so + ' x ' + i + ' = ' + (so * i) + '<br>';
+}
+
+document.getElementById('bang').innerHTML = noiDung;
+</script>
+</body>
+</html>

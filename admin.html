@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ClinicCare - Quản Lý & Tra Cứu Lịch Hẹn</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="container nav-flex">
+            <a href="index.html" class="logo">🏥 Clinic<span>Care</span></a>
+            <nav class="nav-links">
+                <a href="index.html">Đặt lịch khám</a>
+                <a href="admin.html" class="active">Tra cứu & Quản lý</a>
+                <a href="bt38.html">Trang chủ SV (BT38)</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="card">
+            <div class="card-header flex-between">
+                <div>
+                    <h1>Quản Lý & Tra Cứu Lịch Hẹn</h1>
+                    <p>Dành cho Bác sĩ / Quản trị viên & Bệnh nhân tra cứu trạng thái</p>
+                </div>
+                <span class="badge-total" id="totalCount">Tổng: 0 lịch hẹn</span>
+            </div>
+
+            <div class="toolbar">
+                <div class="search-box">
+                    <input type="text" id="searchInput" placeholder="🔍 Tìm theo Mã lịch hẹn (CC-...) hoặc Số điện thoại...">
+                </div>
+                <div class="sort-box">
+                    <label for="sortOrder">Sắp xếp ngày khám:</label>
+                    <select id="sortOrder">
+                        <option value="default">Mặc định (Mới tạo nhất)</option>
+                        <option value="asc">Ngày khám: Tăng dần (Sớm → Muộn)</option>
+                        <option value="desc">Ngày khám: Giảm dần (Muộn → Sớm)</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="table-responsive">
+                <table class="appointment-table">
+                    <thead>
+                        <tr>
+                            <th>Mã lịch hẹn</th>
+                            <th>Họ tên</th>
+                            <th>Số điện thoại</th>
+                            <th>Khoa</th>
+                            <th>Ngày giờ khám</th>
+                            <th>Trạng thái</th>
+                            <th>Cập nhật trạng thái</th>
+                        </tr>
+                    </thead>
+                    <tbody id="appointmentTableBody"></tbody>
+                </table>
+            </div>
+            <div id="emptyState" class="empty-state" style="display: none;">
+                Không tìm thấy lịch hẹn nào phù hợp.
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

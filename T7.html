@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>T7: Tính tổng mảng</title>
+<style>
+body{font-family:Segoe UI,Arial,sans-serif;max-width:600px;margin:30px auto;padding:0 14px}
+#kq{font-size:22px;font-weight:700;color:#4263eb}
+</style>
+</head>
+<body>
+<h1>Bài tập T7: Tính tổng mảng</h1>
+<p id="mang"></p>
+<p id="kq"></p>
+<script>
+const arr = [1, 5, 10, 2];
+
+let tong = 0;
+for (let i = 0; i < arr.length; i++) {
+  tong += arr[i];
+}
+
+document.getElementById('mang').textContent = 'Mảng: [' + arr.join(', ') + ']';
+document.getElementById('kq').textContent = 'Tổng các phần tử = ' + tong;
+</script>
+</body>
+</html>

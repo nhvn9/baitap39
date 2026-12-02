@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>K8: Tính Chỉ Số BMI và Phân Loại</title>
+<style>
+body{font-family:Segoe UI,Arial,sans-serif;max-width:500px;margin:30px auto;padding:0 14px}
+label{display:block;margin:12px 0 4px;font-weight:600}
+input{width:100%;padding:9px;border:1px solid #aaa;border-radius:6px;font:inherit;box-sizing:border-box}
+button{margin-top:14px;background:#4263eb;color:#fff;border:0;padding:10px 20px;border-radius:6px;cursor:pointer;font:inherit}
+#kq{margin-top:18px;font-size:20px;font-weight:700}
+.thieu{color:#f08c00}.binhthuong{color:#2f9e44}.thua{color:#e03131}
+</style>
+</head>
+<body>
+<h1>Bài tập K8: Tính BMI</h1>
+<label for="kg">Cân nặng (kg)</label>
+<input id="kg" type="number" step="0.1" min="1" placeholder="Ví dụ: 60">
+<label for="m">Chiều cao (m)</label>
+<input id="m" type="number" step="0.01" min="0.5" placeholder="Ví dụ: 1.65">
+<button id="btn">Tính BMI</button>
+<div id="kq"></div>
+<script>
+// Hàm tính BMI = cân nặng / (chiều cao)^2
+function tinhBMI(kg, m) {
+  return kg / (m * m);
+}
+
+// Hàm phân loại theo chỉ số BMI
+function phanLoai(bmi) {
+  if (bmi < 18.5) return { text: 'Thiếu cân', cls: 'thieu' };
+  if (bmi < 25)   return { text: 'Bình thường', cls: 'binhthuong' };
+  return { text: 'Thừa cân', cls: 'thua' };
+}
+
+document.getElementById('btn').onclick = function () {
+  const kg = parseFloat(document.getElementById('kg').value);
+  const m = parseFloat(document.getElementById('m').value);
+  const kq = document.getElementById('kq');
+
+  if (isNaN(kg) || isNaN(m) || kg <= 0 || m <= 0) {
+    kq.className = '';
+    kq.textContent = 'Vui lòng nhập cân nặng và chiều cao hợp lệ!';
+    return;
+  }
+
+  const bmi = tinhBMI(kg, m);
+  const loai = phanLoai(bmi);
+  kq.className = loai.cls;
+  kq.textContent = 'BMI = ' + bmi.toFixed(1) + ' → ' + loai.text;
+};
+</script>
+</body>
+</html>

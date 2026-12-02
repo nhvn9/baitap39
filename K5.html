@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>K5: Kéo Thả (Drag and Drop)</title>
+<style>
+body{font-family:Segoe UI,Arial,sans-serif;margin:0;padding:14px;height:100vh;overflow:hidden}
+#box{position:absolute;left:100px;top:120px;width:150px;height:100px;background:#4263eb;color:#fff;
+     display:flex;align-items:center;justify-content:center;border-radius:10px;cursor:grab;
+     user-select:none;box-shadow:0 4px 10px rgba(0,0,0,.3)}
+#box.dragging{cursor:grabbing;opacity:.85}
+</style>
+</head>
+<body>
+<h1>Bài tập K5: Kéo Thả (Drag and Drop)</h1>
+<p>Nhấn giữ chuột vào khối màu xanh, kéo và thả ở vị trí mới.</p>
+<div id="box">Kéo tôi!</div>
+<script>
+const box = document.getElementById('box');
+let dragging = false;
+let offsetX = 0, offsetY = 0;
+
+// Nhấn chuột xuống: bắt đầu kéo, ghi nhớ vị trí chuột so với góc phần tử
+box.addEventListener('mousedown', function (e) {
+  dragging = true;
+  offsetX = e.clientX - box.offsetLeft;
+  offsetY = e.clientY - box.offsetTop;
+  box.classList.add('dragging');
+});
+
+// Di chuyển chuột: cập nhật vị trí phần tử
+document.addEventListener('mousemove', function (e) {
+  if (!dragging) return;
+  box.style.left = (e.clientX - offsetX) + 'px';
+  box.style.top = (e.clientY - offsetY) + 'px';
+});
+
+// Thả chuột: kết thúc kéo
+document.addEventListener('mouseup', function () {
+  dragging = false;
+  box.classList.remove('dragging');
+});
+</script>
+</body>
+</html>

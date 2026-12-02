@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ClinicCare - Đặt Lịch Khám Bệnh</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="container nav-flex">
+            <a href="index.html" class="logo">🏥 Clinic<span>Care</span></a>
+            <nav class="nav-links">
+                <a href="index.html" class="active">Đặt lịch khám</a>
+                <a href="admin.html">Tra cứu & Quản lý</a>
+                <a href="bt38.html">Trang chủ SV (BT38)</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="card form-card">
+            <div class="card-header">
+                <h1>Đặt Lịch Khám Bệnh Trực Tuyến</h1>
+                <p>Vui lòng điền đầy đủ thông tin bên dưới để nhận mã số khám ưu tiên.</p>
+            </div>
+
+            <form id="bookingForm" novalidate>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="patientName">Họ tên bệnh nhân <span class="req">*</span></label>
+                        <input type="text" id="patientName" placeholder="Ví dụ: Nguyễn Văn An" required>
+                        <small class="error-msg" id="errName"></small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="patientPhone">Số điện thoại <span class="req">*</span></label>
+                        <input type="tel" id="patientPhone" placeholder="Ví dụ: 0912345678" maxlength="10" required>
+                        <small class="error-msg" id="errPhone"></small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="patientEmail">Email liên hệ <span class="req">*</span></label>
+                        <input type="email" id="patientEmail" placeholder="example@gmail.com" required>
+                        <small class="error-msg" id="errEmail"></small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="department">Khoa khám <span class="req">*</span></label>
+                        <select id="department" required>
+                            <option value="">-- Chọn chuyên khoa --</option>
+                            <option value="Nội">Khoa Nội</option>
+                            <option value="Ngoại">Khoa Ngoại</option>
+                            <option value="Nhi">Khoa Nhi</option>
+                            <option value="Răng Hàm Mặt">Khoa Răng Hàm Mặt</option>
+                        </select>
+                        <small class="error-msg" id="errDept"></small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="examDate">Ngày khám <span class="req">*</span></label>
+                        <input type="date" id="examDate" required>
+                        <small class="error-msg" id="errDate"></small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="timeSlot">Khung giờ khám <span class="req">*</span></label>
+                        <select id="timeSlot" required>
+                            <option value="">-- Chọn khung giờ --</option>
+                            <option value="Sáng: 08:00 - 11:30">Sáng: 08:00 - 11:30</option>
+                            <option value="Chiều: 13:30 - 17:00">Chiều: 13:30 - 17:00</option>
+                        </select>
+                        <small class="error-msg" id="errTime"></small>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="symptoms">Triệu chứng bệnh <span class="req">*</span></label>
+                    <textarea id="symptoms" rows="4" placeholder="Mô tả sơ lược tình trạng sức khỏe hoặc triệu chứng hiện tại..." required></textarea>
+                    <small class="error-msg" id="errSymptoms"></small>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-block">Đặt lịch khám ngay</button>
+            </form>
+        </section>
+    </main>
+
+    <!-- Modal Thông Báo Thành Công Tùy Chỉnh -->
+    <div id="successModal" class="modal-overlay">
+        <div class="modal-box">
+            <div class="modal-icon">✓</div>
+            <h2>Đặt Lịch Thành Công!</h2>
+            <p>Thông tin lịch hẹn của bạn đã được ghi nhận vào hệ thống.</p>
+            <div class="code-display">
+                <span>Mã lịch hẹn của bạn:</span>
+                <strong id="generatedCode">CC-0000-00000000</strong>
+            </div>
+            <p class="modal-note">Vui lòng lưu lại mã này để tra cứu hoặc xuất trình tại quầy lễ tân.</p>
+            <div class="modal-actions">
+                <button type="button" class="btn btn-secondary" id="closeModalBtn">Đóng</button>
+                <a href="admin.html" class="btn btn-primary">Xem danh sách lịch hẹn</a>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

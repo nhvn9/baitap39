@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>K7: Hiệu Ứng Parallax Scrolling</title>
+<style>
+body{margin:0;font-family:Segoe UI,Arial,sans-serif}
+/* Ảnh nền: cố định, cao hơn màn hình để có chỗ dịch chuyển */
+#bg{position:fixed;left:0;top:0;width:100%;height:160vh;z-index:-1;
+    background:linear-gradient(180deg,#74c0fc 0%,#4263eb 35%,#9c36b5 65%,#f06595 100%)}
+/* Nếu có ảnh thật, thay dòng background ở trên bằng:
+   background:url('images/anh-nen.jpg') center/cover; */
+header{height:100vh;display:flex;align-items:center;justify-content:center;color:#fff;
+       text-shadow:0 2px 8px rgba(0,0,0,.5);text-align:center}
+section{background:rgba(255,255,255,.92);max-width:700px;margin:40px auto;padding:30px;
+        border-radius:12px;line-height:1.7}
+</style>
+</head>
+<body>
+<div id="bg"></div>
+<header>
+  <div>
+    <h1>Bài tập K7: Hiệu Ứng Parallax Scrolling</h1>
+    <p>Cuộn chuột xuống để xem ảnh nền trôi chậm hơn nội dung</p>
+  </div>
+</header>
+<section><h2>Phần 1</h2><p>Nội dung cuộn với tốc độ bình thường, còn ảnh nền chỉ dịch chuyển bằng một nửa tốc độ cuộn, tạo cảm giác chiều sâu (thị sai).</p></section>
+<section><h2>Phần 2</h2><p>Hiệu ứng parallax làm trang web sinh động hơn: lớp xa di chuyển chậm, lớp gần di chuyển nhanh.</p></section>
+<section><h2>Phần 3</h2><p>JavaScript đọc vị trí cuộn của trang rồi nhân với một hệ số nhỏ hơn 1 để đặt vị trí cho ảnh nền.</p></section>
+<section><h2>Phần 4</h2><p>Bạn có thể đổi hệ số tốc độ để thấy sự khác biệt rõ hơn.</p></section>
+<section><h2>Phần 5</h2><p>Hết trang. Hãy cuộn ngược lên để xem hiệu ứng theo chiều ngược lại.</p></section>
+<div style="height:40vh"></div>
+<script>
+const bg = document.getElementById('bg');
+const speed = 0.5;               // ảnh nền cuộn bằng 50% tốc độ nội dung
+
+function parallax() {
+  const scrollY = window.pageYOffset;
+  bg.style.transform = 'translateY(' + (-scrollY * speed) + 'px)';
+}
+
+window.addEventListener('scroll', parallax);
+parallax();
+</script>
+</body>
+</html>

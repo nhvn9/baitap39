@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>T6: Kiểm tra số chẵn/lẻ</title>
+<style>
+body{font-family:Segoe UI,Arial,sans-serif;max-width:600px;margin:30px auto;padding:0 14px}
+button{background:#4263eb;color:#fff;border:0;padding:9px 18px;border-radius:6px;cursor:pointer;font:inherit}
+input{padding:8px;border:1px solid #aaa;border-radius:6px;font:inherit}
+#kq{font-size:24px;font-weight:700;color:#4263eb}
+</style>
+</head>
+<body>
+<h1>Bài tập T6: Kiểm tra số chẵn/lẻ</h1>
+<input id="n" type="number" placeholder="Nhập một số">
+<button id="chk">Kiểm tra</button>
+<p id="kq"></p>
+<script>
+document.getElementById('chk').onclick = function () {
+  const v = document.getElementById('n').value.trim();
+  const kq = document.getElementById('kq');
+  if (v === '' || !Number.isInteger(Number(v))) {
+    kq.textContent = 'Vui lòng nhập một số nguyên hợp lệ!';
+    return;
+  }
+  kq.textContent = Number(v) % 2 === 0 ? 'Số chẵn' : 'Số lẻ';
+};
+</script>
+</body>
+</html>
